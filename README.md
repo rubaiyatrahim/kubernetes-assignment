@@ -240,3 +240,9 @@ make e2e      # drives every strategy on the live cluster and checks /api/state
 make reset          # remove the demo app, keep the dashboard (between strategies)
 make cluster-down   # delete the whole kind cluster
 ```
+
+### Solution
+
+| Problem # | File | Line(s) | What was wrong | How I fixed it | How I found it (command / symptom) |
+|---|---|---|---|---|---|
+| 1 | `frontend/package.json` | 8 | Build script used `--outDir build`, but `dashboard/Dockerfile` copies `/web/dist`. | Removed `--outDir build` so Vite outputs to `dist/`. | `make up` failed at `COPY --from=web /web/dist /static` with `not found`. |
