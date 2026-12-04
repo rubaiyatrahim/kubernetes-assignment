@@ -246,3 +246,4 @@ make cluster-down   # delete the whole kind cluster
 | Problem # | File | Line(s) | What was wrong | How I fixed it | How I found it (command / symptom) |
 |---|---|---|---|---|---|
 | 1 | `frontend/package.json` | 8 | Build script used `--outDir build`, but `dashboard/Dockerfile` copies `/web/dist`. | Removed `--outDir build` so Vite outputs to `dist/`. | `make up` failed at `COPY --from=web /web/dist /static` with `not found`. |
+| 2 | `Makefile` | 9 | `NS` was set to `color-demos` (plural) instead of `color-demo`. | Changed `NS ?= color-demos` to `NS ?= color-demo`. | `make up` failed on `rollout restart` with `deployments.apps "color-dashboard" not found` in `color-demos`. |
