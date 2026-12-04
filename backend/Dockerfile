@@ -22,7 +22,7 @@ ARG NEVER_READY=false
 # turn the build args into environment variables the program reads at runtime
 ENV VERSION=${VERSION} COLOUR=${COLOR} ERROR_RATE=${ERROR_RATE} NEVER_READY=${NEVER_READY}
 # copy just the compiled binary from stage 1
-COPY --from=build /out/color-backend /app/color-backend
+COPY --from=build /out/color-backend /color-backend
 # documentation only: the app listens on 8080
 EXPOSE 8080
 # never run as root
