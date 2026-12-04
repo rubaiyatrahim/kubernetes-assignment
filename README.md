@@ -247,3 +247,4 @@ make cluster-down   # delete the whole kind cluster
 |---|---|---|---|---|---|
 | 1 | `frontend/package.json` | 8 | Build script used `--outDir build`, but `dashboard/Dockerfile` copies `/web/dist`. | Removed `--outDir build` so Vite outputs to `dist/`. | `make up` failed at `COPY --from=web /web/dist /static` with `not found`. |
 | 2 | `Makefile` | 9 | `NS` was set to `color-demos` (plural) instead of `color-demo`. | Changed `NS ?= color-demos` to `NS ?= color-demo`. | `make up` failed on `rollout restart` with `deployments.apps "color-dashboard" not found` in `color-demos`. |
+| 3 | `k8s/base/20-dashboard.yaml` | 29 | `containerPort` was `8080`, but the dashboard server listens on `:8081`. | Changed `containerPort` to `8081`. | `kubectl describe pod -l app=color-dashboard -n color-demo` showed readiness probe `connection refused` on port 8080. |
