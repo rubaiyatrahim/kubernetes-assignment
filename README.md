@@ -264,3 +264,29 @@ make cluster-down   # delete the whole kind cluster
 | 17 | `k8s/strategies/blue-green/service.yaml` | 18 | Live Service selector started with `slot: green` instead of `slot: blue`. | Changed `slot: green` to `slot: blue`. | After `make bg-start`, `kubectl get endpoints color-backend -n color-demo` was empty and traffic was `unreachable`. |
 | 18 | `k8s/strategies/canary/deployment-canary.yaml` | 28 | Container was named `canary`, breaking `kubectl set image ... app=...`. | Renamed container from `canary` to `app`. | `make canary-deploy TO=v2` failed with `unable to find container named "app"`. |
 | 19 | `k8s/strategies/canary/service.yaml` | 16 | Service selector included `track: stable`, excluding `track: canary` pods from endpoints. | Removed `track: stable` from `spec.selector`. | After `make canary-deploy TO=v2`, canary pod showed `no traffic` and was missing from `kubectl get endpoints`. |
+
+### Screenshots
+#### S1-make-up
+![S1](screenshots/S1-make-up.png)
+#### S2-pods-svc
+![S2](screenshots/S2-pods-svc.png)
+#### S3a-dashboard-recreate
+![S3a](screenshots/S3a-dashboard-recreate.png)
+#### S3b-dashboard-recreate
+![S3b](screenshots/S3b-dashboard-recreate.png)
+#### S4-dashboard-rolling-update
+![S4](screenshots/S4-dashboard-rolling-update.png)
+#### S5-dashboard-rolling-update-v4
+![S5](screenshots/S5-dashboard-rolling-update-v4.png)
+#### S6a-bg-idle
+![S6a](screenshots/S6a-bg-idle.png)
+#### S6b-bg-switch
+![S6b](screenshots/S6b-bg-switch.png)
+#### S7a-canary-10
+![S7a](screenshots/S7a-canary-10.png)
+#### S7b-canary-10
+![S7b](screenshots/S7b-canary-10.png)
+#### S8-bad-canary
+![S8](screenshots/S8-bad-canary.png)
+#### S9-e2e
+![S9](screenshots/S9-e2e.png)
